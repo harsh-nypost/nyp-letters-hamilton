@@ -1,0 +1,12 @@
+{
+  "projectId": "nyp-dev-gemini",
+  "appId": "1:410062348734:web:fc87c3631b9993e07019ef",
+  "apiKey": "AIzaSyCV5-_xOCVMtJHP6SIkQGOrnZY5d40X0UQ",
+  "authDomain": "nyp-dev-gemini.firebaseapp.com",
+  "firestoreDatabaseId": "ai-studio-602700c7-d6ca-4b27-b2e7-9e0d505c4786",
+  "storageBucket": "nyp-dev-gemini.firebasestorage.app",
+  "messagingSenderId": "410062348734",
+  "measurementId": "",
+  "oAuthClientId": "410062348734-26ji6scn1pbrfolnrdsqf031ss1mfl1e.apps.googleusercontent.com",
+  "recaptchaSiteKey": ""
+}

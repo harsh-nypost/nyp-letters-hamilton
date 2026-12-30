@@ -1,0 +1,145 @@
+/* 90 miles. Gulf Stream blue, drone orange, Post red, white. One typeface: NYP Hed Sans. */
+@font-face{font-family:"Hed Sans Display";src:url(../assets/fonts/HedSansDisplay-Black.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Hed Sans Display";src:url(../assets/fonts/HedSansDisplay-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Hed Sans Body";src:url(../assets/fonts/HedSansBody-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Hed Sans Body";src:url(../assets/fonts/HedSansBody-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--sea:#04375f;--orange:#ff7410;--red:#c60800;--foam:#eef8f8;--g:clamp(1.25rem,4.5vw,4.5rem);--ppm:42px;--route:30vw}
+*{box-sizing:border-box;margin:0}
+html{background:var(--sea);-webkit-text-size-adjust:100%}
+body{color:#fff;font:400 1.2rem/1.5 "Hed Sans Body","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.spec strong,.sum,.odo b{font-family:"Hed Sans Display","Arial Black",Arial,sans-serif;font-weight:900;letter-spacing:-.025em;line-height:.95;text-wrap:balance}
+b{font-weight:600}
+small,figcaption,.note{font-size:.85rem;line-height:1.45;display:block}
+a:focus-visible{outline:4px solid var(--orange);outline-offset:4px}
+.skip{position:fixed;top:-5rem;left:1rem;z-index:9;background:#fff;color:#000;padding:.7rem 1rem}.skip:focus{top:1rem}
+#stage{position:fixed;inset:0;width:100vw;height:100lvh;z-index:0;display:block}
+main{position:relative;z-index:1}
+.flag{display:block;width:max-content}.flag img{display:block}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}
+
+.open{height:190vh}
+.open .pin{display:flex;flex-direction:column;padding:1.8rem var(--g) 2.4rem}
+.open .flag{margin-bottom:auto}.open .flag img{height:min(25vh,34vw);width:auto}
+.open h1{font-size:clamp(2.45rem,5.9vw,6.8rem);max-width:27ch;line-height:.93;text-shadow:0 1px 24px rgba(2,35,66,.45)}
+.open small{margin-top:1rem}
+.open p{max-width:46em;margin-top:1.3rem;font-weight:600;line-height:1.3;font-size:clamp(1.1rem,1.75vw,1.9rem);text-shadow:0 1px 14px rgba(2,35,66,.75)}
+.sheet{background:#f1e7c2;color:#000;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0 clamp(2rem,5vw,5rem);align-items:center;padding-right:var(--g)}
+.sheet figure{margin:0}.sheet img{display:block;width:100%;height:auto;max-height:128vh;object-fit:cover}
+.sheet h2{font-size:clamp(2.6rem,6vw,6.2rem);margin-bottom:1.4rem}.sheet p{font:900 clamp(1.8rem,3.7vw,3.9rem)/1.03 "Hed Sans Display","Arial Black",Arial,sans-serif;letter-spacing:-.02em;text-wrap:pretty;margin-bottom:1.4rem}
+.locator{height:360vh}
+.cap{position:absolute;left:0;right:0;bottom:0;background:var(--red);padding:1.3rem var(--g) 1.4rem;opacity:var(--o,0)}
+.cap h2{font-size:clamp(1.9rem,2.9vw,2.9rem);margin-bottom:.6rem}.cap p{margin-bottom:.8rem;font-weight:600;font-size:1.35rem;line-height:1.3}
+
+.lede{background:var(--red);padding:5.5rem var(--g) 6rem}
+.lede .by{margin-bottom:1.6rem}.lede .first,.say{font:900 clamp(1.9rem,4.3vw,4.5rem)/1.03 "Hed Sans Display","Arial Black",Arial,sans-serif;letter-spacing:-.025em;max-width:24ch;text-wrap:pretty}
+.lede div{display:grid;grid-template-columns:repeat(2,minmax(0,27rem));gap:1rem 3rem;margin-top:2.6rem;font-size:1.3rem}
+main p a{color:inherit;text-decoration-thickness:.07em;text-underline-offset:.13em}
+.fire{background:var(--orange);color:#000;padding:7rem var(--g) 7.5rem}
+.fire blockquote p{font:900 clamp(2.1rem,6vw,6.4rem)/.98 "Hed Sans Display","Arial Black",Arial,sans-serif;letter-spacing:-.03em;text-indent:-.42em;padding-left:.42em}
+.fire .next p{font-size:clamp(1.4rem,2.5vw,2.5rem);line-height:1.12;letter-spacing:-.015em;max-width:30em;margin:3rem 0 0 auto}
+.rail{position:relative;height:210vh;background:#5c6b38;overflow:clip}
+.rail .shot{position:sticky;top:0;height:100vh;overflow:hidden}
+.rail img{width:100%;height:100%;object-fit:cover;object-position:60% 40%;transform-origin:62% 48%;transform:scale(var(--z,1.35));display:block}
+.rail .over{position:absolute;left:0;bottom:0;padding:0 var(--g) 9vh;width:min(46rem,100%)}
+.rail h2{font-size:clamp(2.6rem,6.4vw,6.4rem);margin-bottom:1.4rem}
+.rail .over{text-shadow:0 1px 18px rgba(20,28,6,.75)}
+.rail p{margin-bottom:.9rem;font:900 clamp(1.8rem,3.6vw,3.7rem)/1.03 "Hed Sans Display","Arial Black",Arial,sans-serif;letter-spacing:-.02em;text-wrap:pretty}
+
+.craft{height:420vh}
+.spec{position:absolute;left:var(--g);bottom:11vh;max-width:min(44rem,50vw);opacity:var(--o,0)}
+.spec strong{display:block;font-size:clamp(3.6rem,10vw,10.5rem);white-space:nowrap;margin-bottom:.8rem}
+.spec p{font:700 clamp(1.25rem,1.95vw,2.1rem)/1.2 "Hed Sans Display",Arial,sans-serif;letter-spacing:-.01em;text-shadow:0 0 18px rgba(0,40,70,.8)}
+.spec.wide{left:0;right:0;max-width:none;text-align:center;bottom:auto;top:5vh}
+.span{position:absolute;height:1.4rem;border:3px solid #fff;border-bottom:0;opacity:var(--o,0)}
+.craft small{position:absolute;right:var(--g);bottom:1.4rem;opacity:.85}
+
+.crossing{position:relative;height:calc(90*var(--ppm) + 130vh)}
+.mark{position:absolute;top:calc(var(--m)*var(--ppm) + 45vh);left:0;right:0;--lead:clamp(5.5rem,13vw,13rem);padding:0 var(--g) 0 calc(var(--route) + var(--lead))}
+/* The Post's own map furniture: red label, leader line, ring. */
+.mark::before{content:"";position:absolute;left:var(--route);width:var(--lead);top:-3px;height:6px;background:var(--red)}
+.mark::after{content:"";position:absolute;left:calc(var(--route) - 1.35rem);top:-1.35rem;width:2.7rem;height:2.7rem;border:6px solid var(--red);border-radius:50%}
+.mark>*{max-width:40rem}
+.mark h2,.mark h3{font-size:clamp(2.3rem,4.6vw,4.6rem);width:max-content;max-width:100%;background:var(--red);padding:.16em .3em .2em;margin:-.62em 0 1.1rem;text-shadow:none}
+.mark p{margin-bottom:.8rem;font:700 clamp(1.3rem,2.2vw,2.3rem)/1.18 "Hed Sans Display",Arial,sans-serif;letter-spacing:-.01em}
+.mark.drift::before,.mark.drift::after{display:none}
+.mark{text-shadow:0 0 16px rgba(0,40,70,.85),0 0 3px rgba(0,40,70,.5)}
+.mark .aside{font-weight:600;font-size:1.05rem}
+.odo{position:fixed;z-index:2;left:var(--g);bottom:1.6rem;opacity:0;transition:opacity .3s;text-shadow:0 0 16px rgba(0,40,70,.7)}
+.odo.on{opacity:1}
+.odo b{display:block;font-size:clamp(4rem,9vw,9rem);font-variant-numeric:tabular-nums;line-height:.85}
+.odo span{font-size:1rem}
+
+.bet{height:210vh;background:var(--red)}
+.bet .pin{background:var(--red)}
+.sum{position:absolute;left:0;right:0;top:9vh;text-align:center;font-size:16vw;letter-spacing:-.045em;line-height:.8;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bet img{position:absolute;bottom:0;left:50%;height:min(82vh,96vw);width:auto;transform:translateX(-50%) translateY(var(--rise,0));display:block}
+.terms{background:var(--red);padding:5rem var(--g) 7rem;display:grid;gap:2.5rem 5rem;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:end}
+.terms blockquote p{font:900 clamp(1.9rem,3.9vw,3.9rem)/1.04 "Hed Sans Display","Arial Black",Arial,sans-serif;letter-spacing:-.02em;text-indent:-.42em}
+.terms div p{margin-bottom:1rem}.terms .lead{grid-column:1/-1;font-size:1.35rem}
+
+.sides{background:#fff;color:#000;padding:8rem var(--g) 6rem}
+.sides h2{font-size:clamp(3rem,8vw,8rem);margin-bottom:3.5rem}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,34rem));gap:3rem 5rem}
+.cols h3{font-size:clamp(1.6rem,2.4vw,2.3rem);line-height:1.05;margin-bottom:.8rem;letter-spacing:-.015em}
+.reel{background:#fff;color:#000;padding:0 0 8rem;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2.5rem 2rem;align-items:end}
+.reel figure{margin:0}.reel img,.reel video{display:block;width:100%;height:auto}
+.reel figcaption{padding-top:.6rem;color:#444}
+.reel .big{grid-column:1/-1;overflow:clip}
+.reel .big img{height:92vh;object-fit:cover;object-position:50% 62%}
+.reel .big figcaption{padding-inline:var(--g)}
+.reel .say{grid-column:1/-1;padding:3.5rem var(--g) 4rem;max-width:none}
+.reel .clip{grid-column:1/8;padding-left:var(--g)}
+.reel .spy{grid-column:8/-1;padding-right:var(--g)}
+
+.split{background:var(--red);padding:7rem var(--g)}
+.split .first,.split .gap{font:900 clamp(2rem,4.6vw,4.8rem)/1.02 "Hed Sans Display","Arial Black",Arial,sans-serif;letter-spacing:-.022em;text-wrap:balance}
+.split p{max-width:34rem;font-size:1.35rem}.split .first,.split .gap{max-width:24ch}
+.split .first{margin-bottom:2.4rem}.split .gap{margin-top:5rem;font-size:clamp(2.7rem,8.4vw,8.8rem);line-height:.93;max-width:14ch}
+
+/* The Post's timeline: a line down the middle, a dot per entry, sides alternating. The line fills as you read. */
+.strike{background:#fff;color:#000;padding:7rem var(--g) 6rem}
+.strike h2{font-size:clamp(2.6rem,6.6vw,7rem);line-height:.94;max-width:17ch;letter-spacing:-.03em}
+.strike .sub{font-size:1.35rem;max-width:40rem;margin:1.5rem 0 4.5rem}
+.strike ol{list-style:none;margin:0;padding:0;position:relative;view-timeline:--strike block}
+.strike ol::before,.strike ol::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:8px;margin-left:-4px;background:#000}
+.strike ol::after{background:var(--red);transform-origin:top;transform:scaleY(0)}
+.strike li{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9rem;align-items:center;position:relative;padding:2.6rem 0}
+.strike li::before{content:"";position:absolute;z-index:1;left:50%;top:50%;width:2.5rem;height:2.5rem;margin:-1.25rem;border-radius:50%;background:var(--red);border:6px solid #000;box-sizing:border-box}
+.strike li:nth-child(even) img{order:2}
+.strike img{display:block;width:100%;height:auto}
+.strike li p{font:700 clamp(1.25rem,1.9vw,2rem)/1.24 "Hed Sans Display",Arial,sans-serif;letter-spacing:-.01em;max-width:25em}
+.strike small{color:#444;margin-top:3rem}
+@supports (animation-timeline:view()){.strike ol::after{animation:fill linear both;animation-timeline:--strike;animation-range:cover 55vh cover calc(100% - 45vh)}
+@keyframes fill{from{transform:scaleY(0)}to{transform:scaleY(1)}}}
+
+.end{height:170vh}
+.end .flag img{height:min(30vh,44vw);width:auto}
+.end .pin{padding:3rem var(--g) 2rem;display:flex;flex-direction:column;align-items:flex-start}
+.end h2{font-size:clamp(2.8rem,7.6vw,7.6rem);max-width:12ch;margin-bottom:2.2rem}
+.go{background:var(--red);color:#fff;text-decoration:none;font-weight:600;font-size:1.25rem;padding:1.05rem 1.6rem}
+.go:hover{background:#930600}
+.note{margin-top:auto;max-width:52rem;background:rgba(3,42,74,.82);padding:.7rem 1rem;text-shadow:0 0 12px rgba(0,40,70,.9)}
+
+@media (max-width:48rem){
+  :root{--ppm:36px;--route:21vw}
+  body{font-size:1.1rem}
+  .spec{max-width:none}
+  .mark{--lead:4.2rem;padding-right:1.1rem}.mark.drift{--lead:5.6rem}
+  .sheet{grid-template-columns:minmax(0,1fr);padding:0 0 3.5rem}.sheet div{padding:2.2rem var(--g) 0}
+  .cap{display:block;padding:1rem var(--g)}.cap p{font-size:1.05rem;margin-bottom:.6rem}.lede div{grid-template-columns:minmax(0,1fr);font-size:1.1rem}.mark .aside{font-size:.95rem}
+  .split{padding:4.5rem var(--g)}.split .gap{margin-top:3.2rem}
+  .strike{padding:4.5rem var(--g) 4rem}.strike .sub{font-size:1.15rem;margin-bottom:2.5rem}
+  .strike ol::before,.strike ol::after{left:.9rem}
+  .strike li{grid-template-columns:minmax(0,1fr);gap:1rem;padding:0 0 3rem 3rem}.strike li:nth-child(even) img{order:0}
+  .strike li::before{left:.9rem;top:.9rem;width:2rem;height:2rem;margin:-1rem}
+  .mark h2,.mark h3{font-size:1.85rem;margin-bottom:.8rem}
+  .bet .pin{height:100svh}.sum{top:20.5svh}
+  .bet img{height:auto;width:120vw;max-width:none}
+  .terms,.cols{grid-template-columns:minmax(0,1fr)}
+  .reel .big img{height:70vh}.reel .clip,.reel .spy{grid-column:1/-1;padding:0 var(--g)}
+  .odo{bottom:1rem}.odo b{font-size:3.4rem}.odo span{font-size:.8rem;display:block;max-width:4.6rem;line-height:1.15;margin-top:.2rem}
+  .craft small{left:var(--g);right:var(--g)}.spec{right:var(--g)}
+}
+.links{display:flex;flex-wrap:wrap;gap:.4rem 2rem;margin:1rem 0 0;font-size:1.05rem;text-shadow:0 0 12px rgba(0,40,70,.9)}.links a{color:#fff;text-underline-offset:.2em;text-decoration-thickness:2px}
+/* The headline font's kerning closes the space after a comma. The font shorthand resets this, hence !important. */
+h1,h2,h3,.sheet p,.lede .first,.say,.fire blockquote p,.fire .next p,.rail p,.spec p,.mark p,.terms blockquote p,.split .first,.split .gap,.strike li p{font-kerning:none!important}

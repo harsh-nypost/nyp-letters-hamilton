@@ -1,0 +1,6 @@
+{
+  "name": "PostDispatch Studio",
+  "description": "Animated editorial newsletter builder and WordPress post generator for Morning Report, Page Six, California Morning Report, and Sports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

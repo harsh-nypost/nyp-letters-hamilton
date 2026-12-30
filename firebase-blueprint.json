@@ -1,0 +1,197 @@
+{
+  "entities": {
+    "GlobalGuideConfig": {
+      "title": "GlobalGuideConfig",
+      "description": "Persisted global newsletter style guide, layout blueprint, and audience voice rules.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "styleGuide": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12000
+        },
+        "layoutGuide": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12000
+        },
+        "audienceMorningReport": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "audiencePageSix": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "audienceCalifornia": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "audienceSports": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "styleGuide",
+        "layoutGuide",
+        "audienceMorningReport",
+        "audiencePageSix",
+        "audienceCalifornia",
+        "audienceSports",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "NewsletterEdition": {
+      "title": "NewsletterEdition",
+      "description": "Saved newsletter edition with topic, audience, parsed sources, editorial copy, and compiled email HTML.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "topicName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "audience": {
+          "type": "string",
+          "enum": [
+            "Morning Report",
+            "Page Six",
+            "California Morning Report",
+            "Sports"
+          ],
+          "maxLength": 64
+        },
+        "editorPrompt": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "articleUrls": {
+          "type": "array",
+          "description": "Source NYP article URLs (max 15)"
+        },
+        "subjectLine": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "preheader": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "heroHeadline": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "heroSubhead": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "leadBody": {
+          "type": "array",
+          "description": "Woven narrative paragraphs closely matching source articles (max 20)"
+        },
+        "pullQuote": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "quickHits": {
+          "type": "array",
+          "description": "Brief bulleted highlights (max 12)"
+        },
+        "signOff": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "emailHtml": {
+          "type": "string",
+          "maxLength": 250000
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "ready",
+            "sent",
+            "archived"
+          ],
+          "maxLength": 32
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "topicName",
+        "audience",
+        "editorPrompt",
+        "articleUrls",
+        "subjectLine",
+        "preheader",
+        "heroHeadline",
+        "heroSubhead",
+        "leadBody",
+        "pullQuote",
+        "quickHits",
+        "signOff",
+        "emailHtml",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted admin lookup record keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 256
+        }
+      },
+      "required": ["email"]
+    }
+  },
+  "firestore": {
+    "/globalGuides/{guideId}": {
+      "schema": { "$ref": "#/entities/GlobalGuideConfig" },
+      "description": "Global style guide, layout guide, and audience voice configurations owned by an editor or admin."
+    },
+    "/editions/{editionId}": {
+      "schema": { "$ref": "#/entities/NewsletterEdition" },
+      "description": "Saved newsletter editions generated in PostDispatch Studio."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin role verification documents."
+    }
+  }
+}

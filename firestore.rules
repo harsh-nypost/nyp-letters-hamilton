@@ -1,0 +1,224 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: default deny everything
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && isEmailVerified() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == 'hshah@nypost.com'
+      );
+    }
+
+    function isValidStringArray(arr, maxLen) {
+      return arr is list && arr.size() <= maxLen && (arr.size() == 0 || arr[0] is string);
+    }
+
+    function isValidAudience(audience) {
+      return audience in [
+        'Morning Report',
+        'Page Six',
+        'California Morning Report',
+        'Sports'
+      ];
+    }
+
+    function isValidEditionStatus(status) {
+      return status in ['draft', 'ready', 'sent', 'archived'];
+    }
+
+    function isValidGlobalGuide(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'styleGuide',
+          'layoutGuide',
+          'audienceMorningReport',
+          'audiencePageSix',
+          'audienceCalifornia',
+          'audienceSports',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'styleGuide',
+          'layoutGuide',
+          'audienceMorningReport',
+          'audiencePageSix',
+          'audienceCalifornia',
+          'audienceSports',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.styleGuide is string && data.styleGuide.size() >= 1 && data.styleGuide.size() <= 12000
+        && data.layoutGuide is string && data.layoutGuide.size() >= 1 && data.layoutGuide.size() <= 12000
+        && data.audienceMorningReport is string && data.audienceMorningReport.size() <= 4000
+        && data.audiencePageSix is string && data.audiencePageSix.size() <= 4000
+        && data.audienceCalifornia is string && data.audienceCalifornia.size() <= 4000
+        && data.audienceSports is string && data.audienceSports.size() <= 4000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidEdition(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'topicName',
+          'audience',
+          'editorPrompt',
+          'articleUrls',
+          'subjectLine',
+          'preheader',
+          'heroHeadline',
+          'heroSubhead',
+          'leadBody',
+          'pullQuote',
+          'quickHits',
+          'signOff',
+          'emailHtml',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'topicName',
+          'audience',
+          'editorPrompt',
+          'articleUrls',
+          'subjectLine',
+          'preheader',
+          'heroHeadline',
+          'heroSubhead',
+          'leadBody',
+          'pullQuote',
+          'quickHits',
+          'signOff',
+          'emailHtml',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.topicName is string && data.topicName.size() >= 1 && data.topicName.size() <= 200
+        && data.audience is string && data.audience.size() <= 64 && isValidAudience(data.audience)
+        && data.editorPrompt is string && data.editorPrompt.size() <= 4000
+        && isValidStringArray(data.articleUrls, 15)
+        && data.subjectLine is string && data.subjectLine.size() >= 1 && data.subjectLine.size() <= 300
+        && data.preheader is string && data.preheader.size() <= 400
+        && data.heroHeadline is string && data.heroHeadline.size() >= 1 && data.heroHeadline.size() <= 300
+        && data.heroSubhead is string && data.heroSubhead.size() <= 600
+        && isValidStringArray(data.leadBody, 20)
+        && data.pullQuote is string && data.pullQuote.size() <= 1000
+        && isValidStringArray(data.quickHits, 12)
+        && data.signOff is string && data.signOff.size() <= 600
+        && data.emailHtml is string && data.emailHtml.size() <= 250000
+        && data.status is string && data.status.size() <= 32 && isValidEditionStatus(data.status)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /globalGuides/{guideId} {
+      allow get: if isValidId(guideId) && isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isValidId(guideId)
+        && isEmailVerified()
+        && isValidGlobalGuide(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(guideId)
+        && isEmailVerified()
+        && isValidGlobalGuide(incoming())
+        && (existing().ownerId == request.auth.uid || isAdmin())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'styleGuide',
+            'layoutGuide',
+            'audienceMorningReport',
+            'audiencePageSix',
+            'audienceCalifornia',
+            'audienceSports',
+            'updatedAt'
+          ]) || isAdmin()
+        );
+      allow delete: if isValidId(guideId)
+        && isEmailVerified()
+        && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    match /editions/{editionId} {
+      allow get: if isValidId(editionId) && isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isValidId(editionId)
+        && isEmailVerified()
+        && isValidEdition(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(editionId)
+        && isEmailVerified()
+        && isValidEdition(incoming())
+        && (existing().ownerId == request.auth.uid || isAdmin())
+        && (existing().status != 'archived' || isAdmin())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'topicName',
+            'audience',
+            'editorPrompt',
+            'articleUrls',
+            'subjectLine',
+            'preheader',
+            'heroHeadline',
+            'heroSubhead',
+            'leadBody',
+            'pullQuote',
+            'quickHits',
+            'signOff',
+            'emailHtml',
+            'status',
+            'updatedAt'
+          ]) || isAdmin()
+        );
+      allow delete: if isValidId(editionId)
+        && isEmailVerified()
+        && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && isSignedIn() && request.auth.uid == adminId;
+      allow list, create, update, delete: if false;
+    }
+  }
+}
